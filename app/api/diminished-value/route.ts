@@ -280,7 +280,7 @@ export async function POST(req: Request) {
       selectedMethod,
     } = body;
 
-    console.log({ year, make, model, mileage, state });
+    // console.log({ year, make, model, mileage, state });
 
     // Validate required inputs
     if (!year || !make || !model || !mileage || !state) {
@@ -316,11 +316,13 @@ export async function POST(req: Request) {
         trim
       );
 
+      console.log("vehiclessssssssssss, ", result.pre_comps)
+
       // Convert car listings to ComparableListing format
       topCleanListings = result.pre_comps.map(car => ({
-        year: car.year,
+        year: car.model_year,
         make: car.make,
-        model: car.model,
+        model: car.model_name,
         trim: car.trim || "",
         price: typeof car.price === 'string' ? parseFloat(car.price) : car.price,
         mileage: typeof car.mileage === 'string' ? parseFloat(car.mileage) : car.mileage,
@@ -330,13 +332,13 @@ export async function POST(req: Request) {
         dealer_name: car.dealer_name || "",
         dealer_city: car.dealer_city || "",
         dealer_state: car.dealer_state || "",
-        dealer_zip: car.dealer_zip || "",
+        dealer_zip: car.dealer_zip || car.seller_location || "",
       }));
 
       topDamagedListings = result.post_comps.map(car => ({
-        year: car.year,
+        year: car.model_year,
         make: car.make,
-        model: car.model,
+        model: car.model_name,
         trim: car.trim || "",
         price: typeof car.price === 'string' ? parseFloat(car.price) : car.price,
         mileage: typeof car.mileage === 'string' ? parseFloat(car.mileage) : car.mileage,
@@ -346,7 +348,7 @@ export async function POST(req: Request) {
         dealer_name: car.dealer_name || "",
         dealer_city: car.dealer_city || "",
         dealer_state: car.dealer_state || "",
-        dealer_zip: car.dealer_zip || "",
+        dealer_zip: car.dealer_zip || car.seller_location || "",
       }));
 
       // Create valuation result
@@ -593,7 +595,7 @@ export async function POST(req: Request) {
     // STEP 5: PREPARE RESPONSE WITH QA REPORT
     // ========================================================================
     const qaReport = generateQAReport(valuationResult);
-    console.log(qaReport);
+    // console.log(qaReport);
 
     // ========================================================================
     // STEP 6: BUILD AND SAVE RESULT TO DATABASE
