@@ -106,7 +106,7 @@ interface ListingParamsExpanded {
 // }
 
 export async function fetchListings({
-  api_key,
+
   year,
   model,
   make,
@@ -126,16 +126,21 @@ export async function fetchListings({
   price_range,
   isAccident,
 }: ListingParamsExpanded) {
-  if (!api_key) {
+  const apiKey = process.env.VEHICLE_API_KEY;
+
+
+  if (!apiKey) {
     throw new Error('MarketCheck API key not configured');
   }
   // https://rcv.btkdeals.com/api/fetchSimilarCars.php?Make=Tesla&Model=Model%20Y&Year=2022&isAccidental=1&min_mileage=10000&max_mileage=50000&limit=10&sort=price&order=desc
 
-  const baseUrl = 'https://rcv.btkdeals.com/api/fetchSimilarCars.php';
+//   const baseUrl = 'https://rcv.btkdeals.com/api/fetchSimilarCars.php';
+  const baseUrl = 'https://rcv.btkdeals.com/api/getSimilarCars.php';
   //   const baseUrl = "https://rcv.btkdeals.com/api/fetchSimilarCars.php?make=Tesla&model=Model%20Y&year_from=2020&year_to=2026&is_accidental=1";
   //   const baseUrl = "https://rcv.btkdeals.com/api/fetchSimilarCars.php?Make=Tesla&Model=Model%20Y&YearFrom=2022&YearTo=2022&isAccidental=1";
   const url = new URL(baseUrl);
 
+  url.searchParams.append('api_key', apiKey);
   url.searchParams.append('make', make as string);
   url.searchParams.append('model', model as string);
   url.searchParams.append('year', year as string);

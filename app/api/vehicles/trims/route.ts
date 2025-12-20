@@ -44,6 +44,7 @@ export async function GET(request: Request) {
   if (model) url.searchParams.append("model", model);
 
   try {
+    console.log({url: url.toString()})
     const response = await fetch(url.toString());
 
     console.log({response})
